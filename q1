@@ -1,0 +1,36 @@
+#1. A university maintains student names and their marks in different subjects. You need to develop a program that
+#can store the data, calculate each student’s average, identify the highest-performing student, and generate a list of
+#students who achieved an average above a specified threshold. Requirement: The solution should handle multiple
+#students and multiple subjects efficiently.
+
+
+students = {
+    "Saad": {"Math": 85, "Physics": 98, "Chemistry": 95},
+    "Deep": {"Math": 92, "Physics": 88, "Chemistry": 95},
+    "Sanskar": {"Math": 60, "Physics": 65, "Chemistry": 70}
+}
+
+averages = {}
+for name, subjects in students.items():
+    averages[name] = sum(subjects.values()) / len(subjects)
+
+highest_student = max(averages, key=averages.get)
+
+threshold = 75
+above_threshold = [name for name, avg in averages.items() if avg > threshold]
+
+print("Averages:", averages)
+print("Highest performing student:", highest_student)
+print("Students above threshold:", above_threshold)
+
+
+#asks you to find two numbers in an array of integers that add up to a specific target value, and return their indices
+#list =[1,2,5,6,7,9,3,11,-1,0]
+#arget=10
+
+lst = [1, 2, 5, 6, 7, 9, 3, 11, -1, 0]
+target = 10
+for i in range(len(lst)):
+    for j in range(i + 1, len(lst)):
+        if lst[i] + lst[j] == target:
+            print(i, j)
